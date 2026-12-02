@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Name to Database</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        input {
+            padding: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 8px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Add Name to MySQL</h2>
+
+    <div class="form-group">
+        <input type="text" id="nameInput" placeholder="Enter a name" required>
+        <button id="submitBtn">Add Name</button>
+    </div>
+
+    <div id="message"></div>
+
+    <script>
+        document.getElementById('submitBtn').addEventListener('click', async () => {
+            const nameInput = document.getElementById('nameInput');
+            const messageDiv = document.getElementById('message');
+            const name = nameInput.value.trim();
+
+            if (!name) {
+                messageDiv.style.color = 'red';
+                messageDiv.innerText = 'Please enter a name.';
+                return;
+            }
+
+            try {
+                // Send the POST request to the Express backend
+                // Change this line inside public/index.html:
+                const response = await fetch('/add-name', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name: name })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    messageDiv.style.color = 'green';
+                    messageDiv.innerText = `Success! Added with ID: ${data.id}`;
+                    nameInput.value = ''; // Clear input field
+                } else {
+                    messageDiv.style.color = 'red';
+                    messageDiv.innerText = `Error: ${data.error}`;
+                }
+            } catch (error) {
+                console.error('Frontend Error:', error);
+                messageDiv.style.color = 'red';
+                messageDiv.innerText = 'Could not connect to the server.';
+            }
+        });
+    </script>
+</body>
+
+</html>
