@@ -11,10 +11,15 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Configure the MySQL database connection
 const pool = mysql.createPool({
-    host: '0.0.0.0',
-    user: 'root',          // Replace with your MySQL username
-    password: 'password',  // Replace with your MySQL password
-    database: 'test_db',
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT),
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    ssl: {
+        ca: process.env.DB_CA_CERT,
+        rejectUnauthorized: true
+    },
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
