@@ -11,7 +11,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Configure the MySQL database connection
 const pool = mysql.createPool({
-    host: 'localhost',
+    host: '0.0.0.0',
     user: 'root',          // Replace with your MySQL username
     password: 'password',  // Replace with your MySQL password
     database: 'test_db',
@@ -44,6 +44,6 @@ app.post('/add-name', (req, res) => {
 
 // Start the server
 const PORT = 8080;
-app.listen(PORT, () => {
+app.listen(PORT,"0.0.0.0", () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
